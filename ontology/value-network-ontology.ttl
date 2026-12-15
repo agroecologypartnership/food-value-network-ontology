@@ -1,0 +1,263 @@
+@prefix : <http://www.semanticweb.org/usuario/ontologies/2026/11/untitled-ontology-2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/usuario/ontologies/2026/11/untitled-ontology-2#> .
+
+<https://agroecologypartnership.github.io/agroecology-value-network-ontology> rdf:type owl:Ontology ;
+    dc:title "Agroecology Value Network Ontology"@en ;
+    dc:description "An ontology for representing actors, exchanges, roles, and scores in agroecology value networks."@en ;
+    owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#closeMatch
+<http://www.w3.org/2004/02/skos/core#closeMatch> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#exactMatch
+<http://www.w3.org/2004/02/skos/core#exactMatch> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#hasExchange
+:hasExchange rdf:type owl:ObjectProperty ;
+             rdfs:domain :Actor ;
+             rdfs:range :Exchange .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#hasProvider
+:hasProvider rdf:type owl:ObjectProperty ;
+             owl:inverseOf :providesExchange ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain :Exchange ;
+             rdfs:range :Actor .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#hasReceiver
+:hasReceiver rdf:type owl:ObjectProperty ;
+             owl:inverseOf :receivesExchange ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain :Exchange ;
+             rdfs:range :Actor .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#hasRole
+:hasRole rdf:type owl:ObjectProperty ;
+         rdfs:domain :Actor ;
+         rdfs:range :FunctionalRole .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#hasScore
+:hasScore rdf:type owl:ObjectProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain [ rdf:type owl:Class ;
+                        owl:unionOf ( :Exchange
+                                      :FunctionalRole
+                                    )
+                      ] ;
+          rdfs:range :Score .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#providesExchange
+:providesExchange rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf :hasExchange ;
+                  rdfs:domain :Actor ;
+                  rdfs:range :Exchange .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#providesExchangeTo
+:providesExchangeTo rdf:type owl:ObjectProperty ;
+                    owl:inverseOf :receivesExchangeFrom ;
+                    rdfs:domain :Actor ;
+                    rdfs:range :Actor ;
+                    owl:propertyChainAxiom ( :providesExchange
+                                             :hasReceiver
+                                           ) .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#receivesExchange
+:receivesExchange rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf :hasExchange ;
+                  rdfs:domain :Actor ;
+                  rdfs:range :Exchange .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#receivesExchangeFrom
+:receivesExchangeFrom rdf:type owl:ObjectProperty ;
+                      rdfs:domain :Actor ;
+                      rdfs:range :Actor ;
+                      owl:propertyChainAxiom ( :receivesExchange
+                                               :hasProvider
+                                             ) .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Absent
+:Absent rdf:type owl:Class ;
+        rdfs:subClassOf :Score .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Actor
+:Actor rdf:type owl:Class .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Advocacy
+:Advocacy rdf:type owl:Class ;
+          rdfs:subClassOf :SupportFunction ;
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_1410424255662> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Consolidated
+:Consolidated rdf:type owl:Class ;
+              rdfs:subClassOf :Score .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Coordination
+:Coordination rdf:type owl:Class ;
+              rdfs:subClassOf :SupportFunction ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_50192> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Distribution
+:Distribution rdf:type owl:Class ;
+              rdfs:subClassOf :FoodChainFunction ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_2338> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Emerging
+:Emerging rdf:type owl:Class ;
+          rdfs:subClassOf :Score .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Exchange
+:Exchange rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasProvider ;
+                            owl:someValuesFrom :Actor
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasReceiver ;
+                            owl:someValuesFrom :Actor
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasScore ;
+                            owl:someValuesFrom :Score
+                          ] .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Facilitation
+:Facilitation rdf:type owl:Class ;
+              rdfs:subClassOf :SupportFunction ;
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_4721b818> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#FoodChainFunction
+:FoodChainFunction rdf:type owl:Class ;
+                   rdfs:subClassOf :FunctionalRole .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#FunctionalRole
+:FunctionalRole rdf:type owl:Class ;
+                rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                  owl:onProperty :hasScore ;
+                                  owl:someValuesFrom :Score
+                                ] .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#InputSupply
+:InputSupply rdf:type owl:Class ;
+             rdfs:subClassOf :FoodChainFunction ;
+             <http://www.w3.org/2004/02/skos/core#closeMatch> <http://aims.fao.org/aos/agrovoc/c_11788> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#KnowledgeExchange
+:KnowledgeExchange rdf:type owl:Class ;
+                   rdfs:subClassOf :Exchange ;
+                   <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_539fa2f6> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#MoneyExchange
+:MoneyExchange rdf:type owl:Class ;
+               rdfs:subClassOf :Exchange ;
+               <http://www.w3.org/2004/02/skos/core#closeMatch> <http://aims.fao.org/aos/agrovoc/c_2901> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Processing
+:Processing rdf:type owl:Class ;
+            rdfs:subClassOf :FoodChainFunction ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_6195> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#ProductExchange
+:ProductExchange rdf:type owl:Class ;
+                 rdfs:subClassOf :Exchange ;
+                 rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7848> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Production
+:Production rdf:type owl:Class ;
+            rdfs:subClassOf :FoodChainFunction ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_6200> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Regulation
+:Regulation rdf:type owl:Class ;
+            rdfs:subClassOf :SupportFunction ;
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_6493> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Sales
+:Sales rdf:type owl:Class ;
+       rdfs:subClassOf :FoodChainFunction ;
+       <http://www.w3.org/2004/02/skos/core#exactMatch> <http://aims.fao.org/aos/agrovoc/c_25816> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#Score
+:Score rdf:type owl:Class .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#ServiceExchange
+:ServiceExchange rdf:type owl:Class ;
+                 rdfs:subClassOf :Exchange ;
+                 rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6989> .
+
+
+###  https://agroecologypartnership.github.io/agroecology-value-network-ontology#SupportFunction
+:SupportFunction rdf:type owl:Class ;
+                 rdfs:subClassOf :FunctionalRole .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Absent
+                :Consolidated
+                :Emerging
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( :Actor
+                :Exchange
+                :FunctionalRole
+                :Score
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

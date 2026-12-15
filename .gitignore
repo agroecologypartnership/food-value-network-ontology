@@ -1,0 +1,23 @@
+# Protégé temporary and backup files
+*.autosave
+*.lock
+*.bak
+*.tmp
+.~lock.*#
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+site/
+docs/
+.pytest_cache/
