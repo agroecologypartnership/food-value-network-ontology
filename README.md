@@ -1,6 +1,6 @@
-# Agroecology Value Network Ontology
+# The Food Value Network Ontology
 
-Ontology for describing value networks in the field of Agroecology. Published at [agroecologypartnership.github.io/agroecology-value-network-ontology](https://agroecologypartnership.github.io/agroecology-value-network-ontology)
+An ontology for representing Food Value Networks (FVN) at territorial scale, and for assigning scores that evaluate how agroecological the exchanges between actors and their functional roles are. Published at [agroecologypartnership.github.io/food-value-network-ontology](https://agroecologypartnership.github.io/food-value-network-ontology)
 
 ### Purpose and scope of the ontology
 
@@ -10,7 +10,7 @@ The ontology is currently on development in parallel to the advances in the Work
 
 ![Simplified diagram of the Agroecology Value Network Ontology](value-network-simplified.png)
 
-*Figure 1. Simplified diagram of the Agroecology Value Network Ontology. Actors have Functional Roles and Exchanges among them. Both have Scores assigned measuring the level of agroecological adoption. Roles and Exchanges have typologies not shown in this image for simplicity. Created with OntoGraph v2.0.3 in Protégé v5.6.9*.
+*Figure 1. Simplified diagram of the Food Value Network Ontology. Actors have Functional Roles and Exchanges among them. Both have Scores assigned measuring the level of agroecological adoption. Roles and Exchanges have typologies not shown in this image for simplicity. Created with OntoGraph v2.0.3 in Protégé v5.6.9*.
 
 
 

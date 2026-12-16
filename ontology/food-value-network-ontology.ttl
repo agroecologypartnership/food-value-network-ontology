@@ -1,4 +1,4 @@
-@prefix avn: <https://agroecologypartnership.github.io/agroecology-value-network-ontology#> .
+@prefix fvn: <https://agroecologypartnership.github.io/food-value-network-ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -11,7 +11,7 @@
 #    Ontology header
 #################################################################
 
-<https://agroecologypartnership.github.io/agroecology-value-network-ontology> a owl:Ontology ;
+<https://agroecologypartnership.github.io/food-value-network-ontology> a owl:Ontology ;
     dcterms:title "Agroecology Value Network Ontology"@en ;
     dcterms:description "An ontology for representing Food Value Networks (FVN) at territorial scale, and for assigning scores that evaluate how agroecological the exchanges between actors and their functional roles are."@en ;
     dcterms:creator <https://orcid.org/0000-0003-0535-7677> ;
@@ -53,207 +53,207 @@ skos:relatedMatch a owl:AnnotationProperty .
 #    Object properties
 #################################################################
 
-avn:hasExchange a owl:ObjectProperty ;
+fvn:hasExchange a owl:ObjectProperty ;
     rdfs:label "has exchange"@en ;
     rdfs:comment "Generic link from an Actor to an Exchange it takes part in, either as provider or as receiver. Super-property of isProviderOf and isReceiverOf."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:Exchange .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:Exchange .
 
-avn:isProviderOf a owl:ObjectProperty ;
-    rdfs:subPropertyOf avn:hasExchange ;
+fvn:isProviderOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf fvn:hasExchange ;
     rdfs:label "is provider of"@en ;
     rdfs:comment "Links an Actor to an Exchange in which it gives something (money, knowledge, a service, a product). Inverse of hasProvider."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:Exchange .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:Exchange .
 
-avn:isReceiverOf a owl:ObjectProperty ;
-    rdfs:subPropertyOf avn:hasExchange ;
+fvn:isReceiverOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf fvn:hasExchange ;
     rdfs:label "is receiver of"@en ;
     rdfs:comment "Links an Actor to an Exchange in which it receives something. Inverse of hasReceiver."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:Exchange .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:Exchange .
 
-avn:hasProvider a owl:ObjectProperty , owl:FunctionalProperty ;
-    owl:inverseOf avn:isProviderOf ;
+fvn:hasProvider a owl:ObjectProperty , owl:FunctionalProperty ;
+    owl:inverseOf fvn:isProviderOf ;
     rdfs:label "has provider"@en ;
     rdfs:comment "Links an Exchange to the single Actor that provides it."@en ;
-    rdfs:domain avn:Exchange ;
-    rdfs:range avn:Actor .
+    rdfs:domain fvn:Exchange ;
+    rdfs:range fvn:Actor .
 
-avn:hasReceiver a owl:ObjectProperty , owl:FunctionalProperty ;
-    owl:inverseOf avn:isReceiverOf ;
+fvn:hasReceiver a owl:ObjectProperty , owl:FunctionalProperty ;
+    owl:inverseOf fvn:isReceiverOf ;
     rdfs:label "has receiver"@en ;
     rdfs:comment "Links an Exchange to the single Actor that receives it."@en ;
-    rdfs:domain avn:Exchange ;
-    rdfs:range avn:Actor .
+    rdfs:domain fvn:Exchange ;
+    rdfs:range fvn:Actor .
 
-avn:hasRole a owl:ObjectProperty ;
+fvn:hasRole a owl:ObjectProperty ;
     rdfs:label "has role"@en ;
     rdfs:comment "Links an Actor to a FunctionalRole it performs in the value network."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:FunctionalRole .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:FunctionalRole .
 
-avn:isRoleOf a owl:ObjectProperty ;
-    owl:inverseOf avn:hasRole ;
+fvn:isRoleOf a owl:ObjectProperty ;
+    owl:inverseOf fvn:hasRole ;
     rdfs:label "is role of"@en ;
     rdfs:comment "Links a FunctionalRole to the Actor that performs it. Inverse of hasRole."@en ;
-    rdfs:domain avn:FunctionalRole ;
-    rdfs:range avn:Actor .
+    rdfs:domain fvn:FunctionalRole ;
+    rdfs:range fvn:Actor .
 
-avn:hasScore a owl:ObjectProperty , owl:FunctionalProperty ;
+fvn:hasScore a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "has score"@en ;
     rdfs:comment "Links an Exchange or a FunctionalRole to its Score (Absent, Emerging or Consolidated). Currently a single overall score per item; scoring per agroecological principle is not modelled yet."@en ;
     rdfs:domain [ a owl:Class ;
-                  owl:unionOf ( avn:Exchange avn:FunctionalRole )
+                  owl:unionOf ( fvn:Exchange fvn:FunctionalRole )
                 ] ;
-    rdfs:range avn:Score .
+    rdfs:range fvn:Score .
 
-avn:providesExchangeTo a owl:ObjectProperty ;
-    owl:inverseOf avn:receivesExchangeFrom ;
+fvn:providesExchangeTo a owl:ObjectProperty ;
+    owl:inverseOf fvn:receivesExchangeFrom ;
     rdfs:label "provides exchange to"@en ;
     rdfs:comment "Shortcut: Actor A provides an exchange whose receiver is Actor B. Only materialised if a reasoner is run; in queries use the path isProviderOf/hasReceiver."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:Actor ;
-    owl:propertyChainAxiom ( avn:isProviderOf avn:hasReceiver ) .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:Actor ;
+    owl:propertyChainAxiom ( fvn:isProviderOf fvn:hasReceiver ) .
 
-avn:receivesExchangeFrom a owl:ObjectProperty ;
+fvn:receivesExchangeFrom a owl:ObjectProperty ;
     rdfs:label "receives exchange from"@en ;
     rdfs:comment "Shortcut: Actor B receives an exchange whose provider is Actor A. Only materialised if a reasoner is run; in queries use the path isReceiverOf/hasProvider."@en ;
-    rdfs:domain avn:Actor ;
-    rdfs:range avn:Actor ;
-    owl:propertyChainAxiom ( avn:isReceiverOf avn:hasProvider ) .
+    rdfs:domain fvn:Actor ;
+    rdfs:range fvn:Actor ;
+    owl:propertyChainAxiom ( fvn:isReceiverOf fvn:hasProvider ) .
 
 #################################################################
 #    Data properties
 #################################################################
 
-avn:scoreValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+fvn:scoreValue a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "score value"@en ;
     rdfs:comment "Numeric value of a Score level: 0 (absent), 1 (emerging) or 2 (consolidated). Useful for sorting and averaging in queries."@en ;
-    rdfs:domain avn:Score ;
+    rdfs:domain fvn:Score ;
     rdfs:range xsd:integer .
 
 #################################################################
 #    Classes
 #################################################################
 
-avn:Actor a owl:Class ;
+fvn:Actor a owl:Class ;
     rdfs:label "Actor"@en ;
     rdfs:comment "An organisation or person taking part in a territorial agri-food system, e.g. a farm, a living lab, an NGO or a company."@en .
 
-avn:Exchange a owl:Class ;
+fvn:Exchange a owl:Class ;
     rdfs:label "Exchange"@en ;
     rdfs:comment "A transfer of something of value from one Actor (provider) to another Actor (receiver). Modelled as a node of its own so that it can carry a type and a score."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-                      owl:onProperty avn:hasProvider ;
-                      owl:someValuesFrom avn:Actor
+                      owl:onProperty fvn:hasProvider ;
+                      owl:someValuesFrom fvn:Actor
                     ] ,
                     [ a owl:Restriction ;
-                      owl:onProperty avn:hasReceiver ;
-                      owl:someValuesFrom avn:Actor
+                      owl:onProperty fvn:hasReceiver ;
+                      owl:someValuesFrom fvn:Actor
                     ] ,
                     [ a owl:Restriction ;
-                      owl:onProperty avn:hasScore ;
-                      owl:someValuesFrom avn:Score
+                      owl:onProperty fvn:hasScore ;
+                      owl:someValuesFrom fvn:Score
                     ] .
 
-avn:MoneyExchange a owl:Class ;
-    rdfs:subClassOf avn:Exchange ;
+fvn:MoneyExchange a owl:Class ;
+    rdfs:subClassOf fvn:Exchange ;
     rdfs:label "Money exchange"@en ;
     rdfs:comment "An Exchange of money, e.g. a payment, a subsidy or a loan."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_2901> .
 
-avn:KnowledgeExchange a owl:Class ;
-    rdfs:subClassOf avn:Exchange ;
+fvn:KnowledgeExchange a owl:Class ;
+    rdfs:subClassOf fvn:Exchange ;
     rdfs:label "Knowledge exchange"@en ;
     rdfs:comment "An Exchange of knowledge or information, e.g. training, advice or data sharing."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_539fa2f6> .
 
-avn:ProductExchange a owl:Class ;
-    rdfs:subClassOf avn:Exchange ;
+fvn:ProductExchange a owl:Class ;
+    rdfs:subClassOf fvn:Exchange ;
     rdfs:label "Product exchange"@en ;
     rdfs:comment "An Exchange of physical goods, e.g. crops, food products or inputs."@en ;
     skos:relatedMatch <http://aims.fao.org/aos/agrovoc/c_7848> .
 
-avn:ServiceExchange a owl:Class ;
-    rdfs:subClassOf avn:Exchange ;
+fvn:ServiceExchange a owl:Class ;
+    rdfs:subClassOf fvn:Exchange ;
     rdfs:label "Service exchange"@en ;
     rdfs:comment "An Exchange of a service, e.g. transport, machinery work or technical support."@en ;
     skos:relatedMatch <http://aims.fao.org/aos/agrovoc/c_6989> .
 
-avn:FunctionalRole a owl:Class ;
+fvn:FunctionalRole a owl:Class ;
     rdfs:label "Functional role"@en ;
     rdfs:comment "A function that a specific Actor performs in the value network. Each role is an individual belonging to one Actor and carries its own Score."@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-                      owl:onProperty avn:hasScore ;
-                      owl:someValuesFrom avn:Score
+                      owl:onProperty fvn:hasScore ;
+                      owl:someValuesFrom fvn:Score
                     ] .
 
-avn:FoodChainFunction a owl:Class ;
-    rdfs:subClassOf avn:FunctionalRole ;
+fvn:FoodChainFunction a owl:Class ;
+    rdfs:subClassOf fvn:FunctionalRole ;
     rdfs:label "Food chain function"@en ;
     rdfs:comment "A role directly involved in moving food along the chain, from inputs to sales."@en .
 
-avn:InputSupply a owl:Class ;
-    rdfs:subClassOf avn:FoodChainFunction ;
+fvn:InputSupply a owl:Class ;
+    rdfs:subClassOf fvn:FoodChainFunction ;
     rdfs:label "Input supply"@en ;
     rdfs:comment "Supplying inputs for production, e.g. seeds, fertilisers or machinery."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_11788> .
 
-avn:Production a owl:Class ;
-    rdfs:subClassOf avn:FoodChainFunction ;
+fvn:Production a owl:Class ;
+    rdfs:subClassOf fvn:FoodChainFunction ;
     rdfs:label "Production"@en ;
     rdfs:comment "Producing food or raw agricultural products, e.g. growing crops or raising livestock."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_6200> .
 
-avn:Processing a owl:Class ;
-    rdfs:subClassOf avn:FoodChainFunction ;
+fvn:Processing a owl:Class ;
+    rdfs:subClassOf fvn:FoodChainFunction ;
     rdfs:label "Processing"@en ;
     rdfs:comment "Transforming raw products into processed food, e.g. milling, canning or cheese making."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_6195> .
 
-avn:Distribution a owl:Class ;
-    rdfs:subClassOf avn:FoodChainFunction ;
+fvn:Distribution a owl:Class ;
+    rdfs:subClassOf fvn:FoodChainFunction ;
     rdfs:label "Distribution"@en ;
     rdfs:comment "Moving and delivering food products between actors, including logistics and storage."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_2338> .
 
-avn:Sales a owl:Class ;
-    rdfs:subClassOf avn:FoodChainFunction ;
+fvn:Sales a owl:Class ;
+    rdfs:subClassOf fvn:FoodChainFunction ;
     rdfs:label "Sales"@en ;
     rdfs:comment "Selling food products to other actors or to consumers, e.g. retail, markets or direct sales."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_25816> .
 
-avn:SupportFunction a owl:Class ;
-    rdfs:subClassOf avn:FunctionalRole ;
+fvn:SupportFunction a owl:Class ;
+    rdfs:subClassOf fvn:FunctionalRole ;
     rdfs:label "Support function"@en ;
     rdfs:comment "A role that supports or enables the food chain without handling the food itself, e.g. coordination or advocacy."@en .
 
-avn:Advocacy a owl:Class ;
-    rdfs:subClassOf avn:SupportFunction ;
+fvn:Advocacy a owl:Class ;
+    rdfs:subClassOf fvn:SupportFunction ;
     rdfs:label "Advocacy"@en ;
     rdfs:comment "Promoting agroecology or defending the interests of actors, e.g. campaigning or lobbying."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_1410424255662> .
 
-avn:Coordination a owl:Class ;
-    rdfs:subClassOf avn:SupportFunction ;
+fvn:Coordination a owl:Class ;
+    rdfs:subClassOf fvn:SupportFunction ;
     rdfs:label "Coordination"@en ;
     rdfs:comment "Organising and aligning the activities of several actors in the network."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_50192> .
 
-avn:Facilitation a owl:Class ;
-    rdfs:subClassOf avn:SupportFunction ;
+fvn:Facilitation a owl:Class ;
+    rdfs:subClassOf fvn:SupportFunction ;
     rdfs:label "Facilitation"@en ;
     rdfs:comment "Enabling collaboration and processes among actors, e.g. moderating, mediating or running workshops."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_4721b818> .
 
-avn:Regulation a owl:Class ;
-    rdfs:subClassOf avn:SupportFunction ;
+fvn:Regulation a owl:Class ;
+    rdfs:subClassOf fvn:SupportFunction ;
     rdfs:label "Regulation"@en ;
     rdfs:comment "Setting, enforcing or certifying rules and standards that apply to the network."@en ;
     skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_6493> .
 
-avn:Score a owl:Class ;
+fvn:Score a owl:Class ;
     rdfs:label "Score"@en ;
     rdfs:comment "An ordinal level describing how agroecological a role or an exchange is: absent (0), emerging (1) or consolidated (2)."@en .
 
@@ -261,29 +261,29 @@ avn:Score a owl:Class ;
 #    Individuals (score levels)
 #################################################################
 
-avn:Absent a owl:NamedIndividual , avn:Score ;
+fvn:Absent a owl:NamedIndividual , fvn:Score ;
     rdfs:label "Absent"@en ;
     rdfs:comment "Score level 0: no evidence of agroecological practice in the assessed role or exchange."@en ;
-    avn:scoreValue 0 .
+    fvn:scoreValue 0 .
 
-avn:Emerging a owl:NamedIndividual , avn:Score ;
+fvn:Emerging a owl:NamedIndividual , fvn:Score ;
     rdfs:label "Emerging"@en ;
     rdfs:comment "Score level 1: agroecological practice is starting to appear but is not yet established."@en ;
-    avn:scoreValue 1 .
+    fvn:scoreValue 1 .
 
-avn:Consolidated a owl:NamedIndividual , avn:Score ;
+fvn:Consolidated a owl:NamedIndividual , fvn:Score ;
     rdfs:label "Consolidated"@en ;
     rdfs:comment "Score level 2: agroecological practice is established and integrated in the assessed role or exchange."@en ;
-    avn:scoreValue 2 .
+    fvn:scoreValue 2 .
 
 #################################################################
 #    General axioms
 #################################################################
 
 [ a owl:AllDifferent ;
-  owl:distinctMembers ( avn:Absent avn:Emerging avn:Consolidated )
+  owl:distinctMembers ( fvn:Absent fvn:Emerging fvn:Consolidated )
 ] .
 
 [ a owl:AllDisjointClasses ;
-  owl:members ( avn:Actor avn:Exchange avn:FunctionalRole avn:Score )
+  owl:members ( fvn:Actor fvn:Exchange fvn:FunctionalRole fvn:Score )
 ] .
