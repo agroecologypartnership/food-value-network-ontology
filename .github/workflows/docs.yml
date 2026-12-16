@@ -33,8 +33,8 @@ jobs:
       - name: Generate ontology documentation
         run: |
           mkdir -p docs
-          pylode -o docs/index.html ontology/value-network-ontology.ttl
-          cp ontology/value-network-ontology.ttl docs/ontology.ttl
+          pylode -o docs/index.html ontology/food-value-network-ontology.ttl
+          cp ontology/food-value-network-ontology.ttl docs/ontology.ttl
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
