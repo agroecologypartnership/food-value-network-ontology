@@ -12,7 +12,7 @@
 #################################################################
 
 <https://agroecologypartnership.github.io/food-value-network-ontology> a owl:Ontology ;
-    dcterms:title "Agroecology Value Network Ontology"@en ;
+    dcterms:title "The Food Value Network Ontology"@en ;
     dcterms:description "An ontology for representing Food Value Networks (FVN) at territorial scale, and for assigning scores that evaluate how agroecological the exchanges between actors and their functional roles are."@en ;
     dcterms:creator <https://orcid.org/0000-0003-0535-7677> ;
     schema:funding <https://cordis.europa.eu/project/id/101132349> ;
